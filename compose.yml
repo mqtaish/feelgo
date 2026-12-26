@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: feelgo-postgres
+    environment:
+      POSTGRES_DB: feelgo
+      POSTGRES_USER: feelgo
+      POSTGRES_PASSWORD: feelgo
+    ports:
+      - "5432:5432"
+    volumes:
+      - feelgo-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U feelgo -d feelgo"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  feelgo-postgres:

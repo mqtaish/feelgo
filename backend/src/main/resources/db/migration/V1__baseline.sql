@@ -1,0 +1,1 @@
+-- Initial baseline migration. Domain tables will be added in the content implementation phases.
